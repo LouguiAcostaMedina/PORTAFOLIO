@@ -26,15 +26,17 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-// Metadatos dinámicos con protección contra proyectos no publicados
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
   if (!project) {
     return {
-      title: "Proyecto no encontrado | Andre Acosta",
-      description: "El proyecto solicitado no existe o no se encuentra publicado.",
+      title: "Proyecto no encontrado | AcostaDev",
+      description:
+        "El proyecto solicitado no existe o no se encuentra publicado.",
       robots: {
         index: false,
         follow: false,
@@ -42,17 +44,46 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const canonicalUrl = `https://acostadev.dev/projects/${slug}`;
+  const title = `${project.name} | Estudio de Caso — AcostaDev`;
+
   return {
-    title: `${project.name} | Estudio de Caso — Andre Acosta`,
+    title,
     description: project.description,
+
+    alternates: {
+      canonical: canonicalUrl,
+    },
+
+    keywords: [
+      project.name,
+      "AcostaDev",
+      "Andre Acosta Medina",
+      "Software Engineering",
+      ...project.technologies,
+    ],
+
+    robots: {
+      index: true,
+      follow: true,
+    },
+
     openGraph: {
-      title: `${project.name} — Estudio de Caso`,
+      title,
       description: project.description,
+      url: canonicalUrl,
       type: "article",
+      locale: "es_PE",
+      siteName: "AcostaDev",
+    },
+
+    twitter: {
+      card: "summary",
+      title,
+      description: project.description,
     },
   };
 }
-
 export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
