@@ -26,6 +26,7 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -34,7 +35,7 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Proyecto no encontrado | AcostaDev",
+      title: "Proyecto no encontrado",
       description:
         "El proyecto solicitado no existe o no se encuentra publicado.",
       robots: {
@@ -45,7 +46,15 @@ export async function generateMetadata({
   }
 
   const canonicalUrl = `https://acostadev.dev/projects/${slug}`;
-  const title = `${project.name} | Estudio de Caso — AcostaDev`;
+  const title = `${project.name} | Estudio de Caso`;
+  const socialTitle = `${title} | AcostaDev`;
+
+  const socialImage = {
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: "Andre Acosta Medina | AcostaDev",
+  };
 
   return {
     title,
@@ -69,21 +78,24 @@ export async function generateMetadata({
     },
 
     openGraph: {
-      title,
+      title: socialTitle,
       description: project.description,
       url: canonicalUrl,
       type: "article",
       locale: "es_PE",
       siteName: "AcostaDev",
+      images: [socialImage],
     },
 
     twitter: {
-      card: "summary",
-      title,
+      card: "summary_large_image",
+      title: socialTitle,
       description: project.description,
+      images: [socialImage.url],
     },
   };
 }
+
 export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
