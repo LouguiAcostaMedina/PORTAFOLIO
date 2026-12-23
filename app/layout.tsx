@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
@@ -68,10 +69,11 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Andre Acosta Medina | AcostaDev",
     description:
       "Portafolio profesional de desarrollo de software, ingeniería de sistemas y soluciones tecnológicas.",
+    images: ["/opengraph-image"],
   },
 
   robots: {
@@ -103,18 +105,18 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('portfolio-theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (saved === 'dark' || (!saved && prefersDark) || !saved) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
+
+                  document.documentElement.classList.toggle(
+                    'dark',
+                    saved === 'dark' || !saved
+                  );
                 } catch (e) {}
               })();
             `,
           }}
         />
       </head>
+
       <body className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent-primary)] selection:text-[#0B1020]">
         <a
           href="#main-content"
@@ -122,10 +124,13 @@ export default function RootLayout({
         >
           Saltar al contenido principal
         </a>
+
         <Header />
+
         <main id="main-content" className="flex-1">
           {children}
         </main>
+
         <Footer />
         <Analytics />
         <SpeedInsights />
