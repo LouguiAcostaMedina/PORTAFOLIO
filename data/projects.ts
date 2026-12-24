@@ -59,7 +59,7 @@ export const PROJECTS: Project[] = [
       "API REST en TypeScript estricto con validación de esquemas con Zod y tipado inferido.",
       "Aislamiento multi-sede mediante middleware scopeByChurch para integridad de datos.",
       "Seguridad avanzada: cookies HttpOnly, rate limiting por IP, sanitización y cabeceras Helmet.",
-      "Suite de pruebas automatizadas con Vitest (100% de cobertura en servicios críticos de lógica de negocio).",
+      "Suite de pruebas automatizadas con Vitest cubriendo servicios de negocio, autorización RBAC y aislamiento multi-sede.",
     ],
     problem:
       "La gestión de comunidades y sedes misioneras descentralizadas solía depender de registros manuales y planillas dispersas, lo que dificultaba la consolidación de indicadores de asistencia, la emisión confiable de credenciales y la auditoría de miembros.",
