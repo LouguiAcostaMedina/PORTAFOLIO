@@ -178,9 +178,9 @@ export const PROJECTS: Project[] = [
     ],
     problem: "Pendiente de publicación.",
     objective: "Pendiente de publicación.",
-    repositoryFrontend: "https://github.com/LouguiAcostaMedina/finatrack-web",
+    repositoryFrontend: null,
     repositoryBackend: null,
-    liveUrl: "https://finatrack-web-upeu.vercel.app/",
+    liveUrl: null,
     images: [],
     status: "planned",
     published: false, // RESERVADO: No se publica en catálogo, sitemap ni rutas públicas
