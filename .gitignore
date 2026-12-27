@@ -1,7 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
+# Dependencies
+/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -10,37 +9,50 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing & quality assurance (non-runtime)
-/coverage
-/tests/
-/scripts/
+# Testing and quality assurance outputs
+/coverage/
+/.nyc_output/
+/test-results/
+/playwright-report/
+/playwright/.cache/
 
-# documentation (non-runtime)
-/docs/
+# Private documentation
+/docs/private/
+/docs/internal/
 
-# next.js
+# Next.js
 /.next/
 /out/
 
-# production
-/build
+# Production
+/build/
+/dist/
 
-# misc
+# Operating system
 .DS_Store
-*.pem
+Thumbs.db
 
-# debug
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# Debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
+# Environment variables
 .env*
+!.env.example
 
-# vercel
-.vercel
+# Vercel
+.vercel/
 
-# typescript
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
